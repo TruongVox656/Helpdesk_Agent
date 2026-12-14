@@ -28,21 +28,25 @@ def _normalize_grade(grade: str) -> str:
 def lookup_student(
     student_id: Optional[str] = None,
     phone: Optional[str] = None,
+    student_name: Optional[str] = None,
+    class_name: Optional[str] = None,
 ) -> dict[str, Any]:
-    """Tra cứu thông tin và kết quả học tập của học sinh theo mã học sinh hoặc SĐT.
+    """Tra cứu thông tin và kết quả học tập của học sinh theo mã học sinh, SĐT hoặc tên học sinh (có thể kèm tên/mã lớp).
 
     Chỉ đọc dữ liệu từ data/students.json (không tác dụng phụ).
     Không dùng để tra lịch học hay sĩ số lớp trống (dùng lookup_classes thay thế).
-    Ví dụ: student_id="HS001" hoặc phone="0900000001".
+    Ví dụ: student_id="HS001", phone="0900000001", hoặc student_name="Nguyễn Gia Bảo", class_name="T7NC1".
     """
     sid = student_id.strip().upper() if student_id else None
     norm_phone = _normalize_phone(phone) if phone else None
+    norm_name = student_name.strip().lower() if student_name else None
+    norm_class = class_name.strip().lower() if class_name else None
 
-    if not sid and not norm_phone:
+    if not sid and not norm_phone and not norm_name:
         return {
             "ok": False,
             "error": "missing_identifier",
-            "hint": "Cần cung cấp student_id (ví dụ: HS001) hoặc phone (ví dụ: 0900000001).",
+            "hint": "Cần cung cấp student_id (ví dụ: HS001), phone (ví dụ: 0900000001) hoặc student_name (có thể kèm class_name).",
         }
 
     if sid and not re.fullmatch(r"HS\d{3}", sid):
@@ -66,7 +70,14 @@ def lookup_student(
         phone_match = (norm_phone is None) or (
             _normalize_phone(student["phone"]) == norm_phone
         )
-        if id_match and phone_match:
+        name_match = (norm_name is None) or (
+            norm_name in student["student_name"].lower()
+        )
+        class_match = (norm_class is None) or (
+            norm_class in student["class_id"].lower()
+            or norm_class in student["class_name"].lower()
+        )
+        if id_match and phone_match and name_match and class_match:
             matches.append(student)
 
     if not matches:
@@ -172,6 +183,14 @@ TOOL_SCHEMAS: list[dict[str, Any]] = [
                     "phone": {
                         "type": "string",
                         "description": "Số điện thoại phụ huynh/học sinh đã đăng ký, ví dụ: 0900000001.",
+                    },
+                    "student_name": {
+                        "type": "string",
+                        "description": "Họ tên (hoặc một phần tên) học sinh, ví dụ: 'Nguyễn Gia Bảo'.",
+                    },
+                    "class_name": {
+                        "type": "string",
+                        "description": "Mã lớp hoặc tên lớp để lọc thêm khi tra theo tên, ví dụ: 'T7NC1' hoặc 'Toán 7'.",
                     },
                 },
                 "additionalProperties": False,
