@@ -1,2 +1,4 @@
 docs/*
+!docs/Lab1_Trung_Tam_Toan_Hoc.txt
+!docs/de_bai_project_1_tuan_Trung_Tam_Toan_Hoc.md
 .env

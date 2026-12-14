@@ -1,0 +1,7 @@
+Lưu ý: mỗi yêu cầu nhỏ trong bài tập, các bạn phải làm 1 commit riêng cho yêu cầu nhỏ.
+
+1. Chọn tên trung tâm Toán học hư cấu (ví dụ: Trung tâm Toán Tư Duy Alpha), ghi vào README.md 5 loại yêu cầu phụ huynh/học sinh hay gửi (ví dụ: hỏi lịch học, hỏi học phí, tra cứu kết quả kiểm tra/bài tập, xin nghỉ/bù buổi, tư vấn lộ trình lớp mới).
+2. Định nghĩa schema Pydantic cho phân loại ý định: `intent`, `student_id`, `phone` (tính năng 1).
+3. Viết 2 Tool đọc trên dữ liệu giả JSON: tra cứu thông tin/kết quả học sinh (theo `student_id` hoặc `phone`), tra cứu lịch học & sĩ số lớp còn trống (tính năng 2).
+4. Dựng vòng lặp có ngân sách bước và bộ phát hiện lặp, dựa trên s1_03 và s1_04.
+5. Chạy 3 câu hỏi mẫu (liên quan đến trung tâm Toán học), lưu output vào `runs/buoi1.txt`, commit.
