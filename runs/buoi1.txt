@@ -1,0 +1,254 @@
+﻿=== CAU HOI 1: Bé Trần Minh Khôi lớp T6CB1 dạo này đi học chuyên cần và tình hình học tập thế nào rồi ạ? ===
+stop_reason: completed | steps_used: 2
+intent: {'intent': 'tra_cuu_ket_qua', 'student_id': None, 'student_name': 'Trần Minh Khôi', 'class': 'T6CB1', 'phone': None, 'grade': '6', 'level': 'cơ bản'}
+answer:
+Chào bố mẹ, em **Trần Minh Khôi** (lớp 6 - lớp Toán 6 Cơ Bản T6CB1) hiện có kết quả như sau ạ:
+
+- **Chuyên cần:** 10/12 buổi (có 2 buổi vắng)
+- **Điểm kiểm tra định kỳ gần đây:**
+  - Kiểm tra tháng 10: **7.0**
+  - Kiểm tra tháng 11: **7.5**
+- **Nhận xét của giáo viên:** *"Có tiến bộ ở phần số nguyên, cần làm đủ bài tập về nhà."*
+
+Nhìn chung em đang có chiều hướng đi lên, điểm số cải thiện qua từng tháng. Bố mẹ có thể nhắc em chú ý hơn trong việc làm đủ bài tập về nhà để giữ đà tiến bộ nhé!
+
+Nếu cần thêm thông tin gì, bố mẹ cứ cho em biết ạ.
+
+trace:
+[
+  {
+    "type": "intent_classification",
+    "ok": true,
+    "intent": {
+      "intent": "tra_cuu_ket_qua",
+      "student_id": null,
+      "student_name": "Trần Minh Khôi",
+      "class": "T6CB1",
+      "phone": null,
+      "grade": "6",
+      "level": "cơ bản"
+    },
+    "errors": []
+  },
+  {
+    "step": 1,
+    "type": "tool_call",
+    "tool": "lookup_student",
+    "args": {
+      "student_name": "Trần Minh Khôi",
+      "class_name": "T6CB1"
+    },
+    "result": {
+      "ok": true,
+      "count": 1,
+      "students": [
+        {
+          "student_id": "HS002",
+          "student_name": "Trần Minh Khôi",
+          "parent_name": "Trần Thị Bích",
+          "phone": "0900000002",
+          "grade": "lớp 6",
+          "class_id": "T6CB1",
+          "class_name": "Toán 6 Cơ Bản - T6CB1",
+          "attendance": "10/12 buổi",
+          "recent_scores": [
+            {
+              "test": "Kiểm tra tháng 10",
+              "score": 7.0
+            },
+            {
+              "test": "Kiểm tra tháng 11",
+              "score": 7.5
+            }
+          ],
+          "teacher_note": "Có tiến bộ ở phần số nguyên, cần làm đủ bài tập về nhà."
+        }
+      ]
+    }
+  },
+  {
+    "step": 2,
+    "type": "final_answer",
+    "content": "Chào bố mẹ, em **Trần Minh Khôi** (lớp 6 - lớp Toán 6 Cơ Bản T6CB1) hiện có kết quả như sau ạ:\n\n- **Chuyên cần:** 10/12 buổi (có 2 buổi vắng)\n- **Điểm kiểm tra định kỳ gần đây:**\n  - Kiểm tra tháng 10: **7.0**\n  - Kiểm tra tháng 11: **7.5**\n- **Nhận xét của giáo viên:** *\"Có tiến bộ ở phần số nguyên, cần làm đủ bài tập về nhà.\"*\n\nNhìn chung em đang có chiều hướng đi lên, điểm số cải thiện qua từng tháng. Bố mẹ có thể nhắc em chú ý hơn trong việc làm đủ bài tập về nhà để giữ đà tiến bộ nhé!\n\nNếu cần thêm thông tin gì, bố mẹ cứ cho em biết ạ."
+  }
+]
+
+
+=== CAU HOI 2: Cho mình xem điểm kiểm tra gần đây và nhận xét của giáo viên cho học sinh mã HS001 với ạ. ===
+stop_reason: completed | steps_used: 2
+intent: {'intent': 'tra_cuu_ket_qua', 'student_id': 'HS001', 'student_name': None, 'class': None, 'phone': None, 'grade': None, 'level': None}
+answer:
+Dạ, dưới đây là thông tin điểm kiểm tra gần đây và nhận xét của giáo viên cho học sinh **HS001**:
+
+**👦 Học sinh:** Nguyễn Gia Bảo
+**🏫 Lớp:** Toán 7 Nâng Cao – T7NC1
+**📋 Chuyên cần:** 11/12 buổi
+
+**📝 Điểm kiểm tra gần đây:**
+- Kiểm tra tháng 10: **8.5**
+- Kiểm tra tháng 11: **9.0**
+
+**🗣️ Nhận xét của giáo viên:**
+> "Tư duy hình học tốt, cần trình bày rõ bước chứng minh hơn."
+
+Nếu phụ huynh cần tra cứu thêm thông tin khác (lịch học, sĩ số lớp, hay học sinh khác), cứ nhắn cho em ạ! 😊
+
+trace:
+[
+  {
+    "type": "intent_classification",
+    "ok": true,
+    "intent": {
+      "intent": "tra_cuu_ket_qua",
+      "student_id": "HS001",
+      "student_name": null,
+      "class": null,
+      "phone": null,
+      "grade": null,
+      "level": null
+    },
+    "errors": []
+  },
+  {
+    "step": 1,
+    "type": "tool_call",
+    "tool": "lookup_student",
+    "args": {
+      "student_id": "HS001"
+    },
+    "result": {
+      "ok": true,
+      "count": 1,
+      "students": [
+        {
+          "student_id": "HS001",
+          "student_name": "Nguyễn Gia Bảo",
+          "parent_name": "Nguyễn Văn An",
+          "phone": "0900000001",
+          "grade": "lớp 7",
+          "class_id": "T7NC1",
+          "class_name": "Toán 7 Nâng Cao - T7NC1",
+          "attendance": "11/12 buổi",
+          "recent_scores": [
+            {
+              "test": "Kiểm tra tháng 10",
+              "score": 8.5
+            },
+            {
+              "test": "Kiểm tra tháng 11",
+              "score": 9.0
+            }
+          ],
+          "teacher_note": "Tư duy hình học tốt, cần trình bày rõ bước chứng minh hơn."
+        }
+      ]
+    }
+  },
+  {
+    "step": 2,
+    "type": "final_answer",
+    "content": "Dạ, dưới đây là thông tin điểm kiểm tra gần đây và nhận xét của giáo viên cho học sinh **HS001**:\n\n**👦 Học sinh:** Nguyễn Gia Bảo\n**🏫 Lớp:** Toán 7 Nâng Cao – T7NC1\n**📋 Chuyên cần:** 11/12 buổi\n\n**📝 Điểm kiểm tra gần đây:**\n- Kiểm tra tháng 10: **8.5**\n- Kiểm tra tháng 11: **9.0**\n\n**🗣️ Nhận xét của giáo viên:**\n> \"Tư duy hình học tốt, cần trình bày rõ bước chứng minh hơn.\"\n\nNếu phụ huynh cần tra cứu thêm thông tin khác (lịch học, sĩ số lớp, hay học sinh khác), cứ nhắn cho em ạ! 😊"
+  }
+]
+
+
+=== CAU HOI 3: Bé nhà mình học lớp 7, muốn tìm lớp Toán nâng cao còn chỗ trống và xem lịch học cụ thể như thế nào ạ? ===
+stop_reason: completed | steps_used: 3
+intent: {'intent': 'tu_van_lop_hoc', 'student_id': None, 'student_name': None, 'class': None, 'phone': None, 'grade': 'lớp 7', 'level': 'nâng cao'}
+answer:
+Chào anh/chị, em đã tra cứu các lớp Toán lớp 7, cụ thể như sau:
+
+**Lớp Nâng Cao (T7NC1):** ⚠️ ĐÃ ĐẦY CHỖ
+- Sĩ số: 16/16 (không còn chỗ trống)
+- Lịch học: Thứ 3, Thứ 6 (18:30 - 20:00)
+- Phòng: P204
+- Giáo viên: Thầy Phạm Đức Huy
+
+**Gợi ý thay thế - Lớp Cơ Bản (T7CB1):** ✅ CÒN 3 CHỖ TRỐNG
+- Sĩ số: 15/18
+- Lịch học: Thứ 2, Thứ 4 (18:00 - 19:30)
+- Phòng: P203
+- Giáo viên: Cô Lê Thu Hà
+
+**Lưu ý:** Lớp Nâng Cao hiện tại đã đầy học sinh nên chưa thể nhận thêm. Nếu bé vẫn muốn học lớp này, anh/chị vui lòng liên hệ **giáo vụ** để được tư vấn xếp chờ (khi có học sinh nghỉ/ra khỏi lớp) hoặc xem xét điều kiện vào học thêm ạ.
+
+Anh/chị muốn em hỗ trợ thêm thông tin gì không?
+
+trace:
+[
+  {
+    "type": "intent_classification",
+    "ok": true,
+    "intent": {
+      "intent": "tu_van_lop_hoc",
+      "student_id": null,
+      "student_name": null,
+      "class": null,
+      "phone": null,
+      "grade": "lớp 7",
+      "level": "nâng cao"
+    },
+    "errors": []
+  },
+  {
+    "step": 1,
+    "type": "tool_call",
+    "tool": "lookup_classes",
+    "args": {
+      "grade": "lớp 7",
+      "level": "nâng cao",
+      "only_available": true
+    },
+    "result": {
+      "ok": true,
+      "count": 0,
+      "classes": [],
+      "hint": "Không tìm thấy lớp phù hợp với điều kiện lọc. Có thể thử bỏ bớt bộ lọc trình độ hoặc đặt only_available=False."
+    }
+  },
+  {
+    "step": 2,
+    "type": "tool_call",
+    "tool": "lookup_classes",
+    "args": {
+      "grade": "lớp 7"
+    },
+    "result": {
+      "ok": true,
+      "count": 2,
+      "classes": [
+        {
+          "class_id": "T7CB1",
+          "class_name": "Toán 7 Cơ Bản - T7CB1",
+          "grade": "lớp 7",
+          "level": "cơ bản",
+          "schedule": "Thứ 2, Thứ 4 (18:00 - 19:30)",
+          "room": "P203",
+          "teacher": "Cô Lê Thu Hà",
+          "capacity": 18,
+          "enrolled": 15,
+          "available_slots": 3
+        },
+        {
+          "class_id": "T7NC1",
+          "class_name": "Toán 7 Nâng Cao - T7NC1",
+          "grade": "lớp 7",
+          "level": "nâng cao",
+          "schedule": "Thứ 3, Thứ 6 (18:30 - 20:00)",
+          "room": "P204",
+          "teacher": "Thầy Phạm Đức Huy",
+          "capacity": 16,
+          "enrolled": 16,
+          "available_slots": 0
+        }
+      ]
+    }
+  },
+  {
+    "step": 3,
+    "type": "final_answer",
+    "content": "Chào anh/chị, em đã tra cứu các lớp Toán lớp 7, cụ thể như sau:\n\n**Lớp Nâng Cao (T7NC1):** ⚠️ ĐÃ ĐẦY CHỖ\n- Sĩ số: 16/16 (không còn chỗ trống)\n- Lịch học: Thứ 3, Thứ 6 (18:30 - 20:00)\n- Phòng: P204\n- Giáo viên: Thầy Phạm Đức Huy\n\n**Gợi ý thay thế - Lớp Cơ Bản (T7CB1):** ✅ CÒN 3 CHỖ TRỐNG\n- Sĩ số: 15/18\n- Lịch học: Thứ 2, Thứ 4 (18:00 - 19:30)\n- Phòng: P203\n- Giáo viên: Cô Lê Thu Hà\n\n**Lưu ý:** Lớp Nâng Cao hiện tại đã đầy học sinh nên chưa thể nhận thêm. Nếu bé vẫn muốn học lớp này, anh/chị vui lòng liên hệ **giáo vụ** để được tư vấn xếp chờ (khi có học sinh nghỉ/ra khỏi lớp) hoặc xem xét điều kiện vào học thêm ạ.\n\nAnh/chị muốn em hỗ trợ thêm thông tin gì không?"
+  }
+]
+
+
