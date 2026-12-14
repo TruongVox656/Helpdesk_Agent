@@ -1,0 +1,332 @@
+[
+  {
+    "student_id": "HS001",
+    "student_name": "Nguyễn Gia Bảo",
+    "parent_name": "Nguyễn Văn An",
+    "phone": "0900000001",
+    "grade": "lớp 7",
+    "class_id": "T7NC1",
+    "class_name": "Toán 7 Nâng Cao - T7NC1",
+    "attendance": "11/12 buổi",
+    "recent_scores": [
+      {"test": "Kiểm tra tháng 10", "score": 8.5},
+      {"test": "Kiểm tra tháng 11", "score": 9.0}
+    ],
+    "teacher_note": "Tư duy hình học tốt, cần trình bày rõ bước chứng minh hơn."
+  },
+  {
+    "student_id": "HS002",
+    "student_name": "Trần Minh Khôi",
+    "parent_name": "Trần Thị Bích",
+    "phone": "0900000002",
+    "grade": "lớp 6",
+    "class_id": "T6CB1",
+    "class_name": "Toán 6 Cơ Bản - T6CB1",
+    "attendance": "10/12 buổi",
+    "recent_scores": [
+      {"test": "Kiểm tra tháng 10", "score": 7.0},
+      {"test": "Kiểm tra tháng 11", "score": 7.5}
+    ],
+    "teacher_note": "Có tiến bộ ở phần số nguyên, cần làm đủ bài tập về nhà."
+  },
+  {
+    "student_id": "HS003",
+    "student_name": "Lê Ngọc Hân",
+    "parent_name": "Lê Minh Cường",
+    "phone": "0900000003",
+    "grade": "lớp 9",
+    "class_id": "T9LT1",
+    "class_name": "Toán 9 Luyện Thi Vào 10 - T9LT1",
+    "attendance": "12/12 buổi",
+    "recent_scores": [
+      {"test": "Thi thử vào 10 đợt 1", "score": 8.25},
+      {"test": "Thi thử vào 10 đợt 2", "score": 8.75}
+    ],
+    "teacher_note": "Chăm chỉ, làm chắc phần đại số; đang cải thiện bài hình câu c."
+  },
+  {
+    "student_id": "HS004",
+    "student_name": "Phạm Anh Tuấn",
+    "parent_name": "Phạm Quốc Dũng",
+    "phone": "0900000004",
+    "grade": "lớp 3",
+    "class_id": "T3CB1",
+    "class_name": "Toán 3 Cơ Bản - T3CB1",
+    "attendance": "12/12 buổi",
+    "recent_scores": [
+      {"test": "Kiểm tra tháng 10", "score": 9.5},
+      {"test": "Kiểm tra tháng 11", "score": 9.0}
+    ],
+    "teacher_note": "Tính nhẩm nhanh, tích cực phát biểu trên lớp."
+  },
+  {
+    "student_id": "HS005",
+    "student_name": "Hoàng Khánh Linh",
+    "parent_name": "Hoàng Thị Em",
+    "phone": "0900000005",
+    "grade": "lớp 5",
+    "class_id": "T5TD1",
+    "class_name": "Toán 5 Tư Duy & Ôn Thi Lớp 6 - T5TD1",
+    "attendance": "11/12 buổi",
+    "recent_scores": [
+      {"test": "Đề tư duy số 1", "score": 8.0},
+      {"test": "Đề tư duy số 2", "score": 8.5}
+    ],
+    "teacher_note": "Nắm tốt toán chuyển động và tỉ số."
+  },
+  {
+    "student_id": "HS006",
+    "student_name": "Võ Nhật Nam",
+    "parent_name": "Võ Thanh Hải",
+    "phone": "0900000006",
+    "grade": "lớp 6",
+    "class_id": "T6NC1",
+    "class_name": "Toán 6 Nâng Cao - T6NC1",
+    "attendance": "12/12 buổi",
+    "recent_scores": [
+      {"test": "Kiểm tra tháng 10", "score": 9.0},
+      {"test": "Kiểm tra tháng 11", "score": 9.25}
+    ],
+    "teacher_note": "Tư duy logic tốt, giải được các bài toán chia hết nâng cao."
+  },
+  {
+    "student_id": "HS007",
+    "student_name": "Đặng Thảo Vy",
+    "parent_name": "Đặng Thị Hoa",
+    "phone": "0900000007",
+    "grade": "lớp 7",
+    "class_id": "T7CB1",
+    "class_name": "Toán 7 Cơ Bản - T7CB1",
+    "attendance": "9/12 buổi",
+    "recent_scores": [
+      {"test": "Kiểm tra tháng 10", "score": 6.5},
+      {"test": "Kiểm tra tháng 11", "score": 7.0}
+    ],
+    "teacher_note": "Nghỉ 3 buổi nên hơi hổng phần tam giác bằng nhau, cần đăng ký học bù."
+  },
+  {
+    "student_id": "HS008",
+    "student_name": "Bùi Đức Anh",
+    "parent_name": "Bùi Văn Hùng",
+    "phone": "0900000008",
+    "grade": "lớp 8",
+    "class_id": "T8CB1",
+    "class_name": "Toán 8 Cơ Bản - T8CB1",
+    "attendance": "11/12 buổi",
+    "recent_scores": [
+      {"test": "Kiểm tra tháng 10", "score": 7.5},
+      {"test": "Kiểm tra tháng 11", "score": 8.0}
+    ],
+    "teacher_note": "Làm tốt hằng đẳng thức và phân tích đa thức thành nhân tử."
+  },
+  {
+    "student_id": "HS009",
+    "student_name": "Đỗ Quỳnh Anh",
+    "parent_name": "Đỗ Thị Hương",
+    "phone": "0900000009",
+    "grade": "lớp 8",
+    "class_id": "T8NC1",
+    "class_name": "Toán 8 Nâng Cao - T8NC1",
+    "attendance": "12/12 buổi",
+    "recent_scores": [
+      {"test": "Kiểm tra tháng 10", "score": 8.75},
+      {"test": "Kiểm tra tháng 11", "score": 9.0}
+    ],
+    "teacher_note": "Rất cẩn thận, trình bày sạch đẹp, có thể thi chọn đội tuyển."
+  },
+  {
+    "student_id": "HS010",
+    "student_name": "Ngô Tuấn Kiệt",
+    "parent_name": "Ngô Minh Khoa",
+    "phone": "0900000010",
+    "grade": "lớp 9",
+    "class_id": "T9LT1",
+    "class_name": "Toán 9 Luyện Thi Vào 10 - T9LT1",
+    "attendance": "10/12 buổi",
+    "recent_scores": [
+      {"test": "Thi thử vào 10 đợt 1", "score": 6.75},
+      {"test": "Thi thử vào 10 đợt 2", "score": 7.25}
+    ],
+    "teacher_note": "Cần rèn thêm tốc độ làm bài và tránh sai dấu ở bài rút gọn."
+  },
+  {
+    "student_id": "HS011",
+    "student_name": "Dương Bảo Ngọc",
+    "parent_name": "Dương Thị Lan",
+    "phone": "0900000011",
+    "grade": "lớp 10",
+    "class_id": "T10CB1",
+    "class_name": "Toán 10 Cơ Bản - T10CB1",
+    "attendance": "11/12 buổi",
+    "recent_scores": [
+      {"test": "Kiểm tra tháng 10", "score": 8.0},
+      {"test": "Kiểm tra tháng 11", "score": 8.25}
+    ],
+    "teacher_note": "Hiểu nhanh phần vectơ và hệ thức lượng trong tam giác."
+  },
+  {
+    "student_id": "HS012",
+    "student_name": "Lý Hoàng Phúc",
+    "parent_name": "Lý Văn Long",
+    "phone": "0900000012",
+    "grade": "lớp 11",
+    "class_id": "T11NC1",
+    "class_name": "Toán 11 Nâng Cao - T11NC1",
+    "attendance": "12/12 buổi",
+    "recent_scores": [
+      {"test": "Kiểm tra tháng 10", "score": 8.5},
+      {"test": "Kiểm tra tháng 11", "score": 8.75}
+    ],
+    "teacher_note": "Nắm vững lượng giác và xác suất, tiếp thu tốt hình học không gian."
+  },
+  {
+    "student_id": "HS013",
+    "student_name": "Trương Mỹ Duyên",
+    "parent_name": "Trương Thị Mai",
+    "phone": "0900000013",
+    "grade": "lớp 12",
+    "class_id": "T12LT1",
+    "class_name": "Toán 12 Luyện Thi THPTQG - T12LT1",
+    "attendance": "12/12 buổi",
+    "recent_scores": [
+      {"test": "Thi thử THPTQG lần 1", "score": 8.4},
+      {"test": "Thi thử THPTQG lần 2", "score": 8.8}
+    ],
+    "teacher_note": "Ổn định ở mức 8.5+, đang luyện thêm các câu vận dụng cao hàm số."
+  },
+  {
+    "student_id": "HS014",
+    "student_name": "Phan Trung Hiếu",
+    "parent_name": "Phan Văn Nam",
+    "phone": "0900000014",
+    "grade": "lớp 12",
+    "class_id": "T12LT1",
+    "class_name": "Toán 12 Luyện Thi THPTQG - T12LT1",
+    "attendance": "10/12 buổi",
+    "recent_scores": [
+      {"test": "Thi thử THPTQG lần 1", "score": 7.0},
+      {"test": "Thi thử THPTQG lần 2", "score": 7.4}
+    ],
+    "teacher_note": "Cần củng cố phần tích phân và kiểm tra kỹ đáp án trắc nghiệm đúng/sai."
+  },
+  {
+    "student_id": "HS015",
+    "student_name": "Tạ Khánh An",
+    "parent_name": "Tạ Thị Nga",
+    "phone": "0900000015",
+    "grade": "lớp 3",
+    "class_id": "T3CB1",
+    "class_name": "Toán 3 Cơ Bản - T3CB1",
+    "attendance": "11/12 buổi",
+    "recent_scores": [
+      {"test": "Kiểm tra tháng 10", "score": 8.5},
+      {"test": "Kiểm tra tháng 11", "score": 8.5}
+    ],
+    "teacher_note": "Chữ viết đẹp, làm bài cẩn thận."
+  },
+  {
+    "student_id": "HS016",
+    "student_name": "Vũ Quốc Thịnh",
+    "parent_name": "Vũ Đức Phong",
+    "phone": "0900000016",
+    "grade": "lớp 5",
+    "class_id": "T5TD1",
+    "class_name": "Toán 5 Tư Duy & Ôn Thi Lớp 6 - T5TD1",
+    "attendance": "12/12 buổi",
+    "recent_scores": [
+      {"test": "Đề tư duy số 1", "score": 9.0},
+      {"test": "Đề tư duy số 2", "score": 9.25}
+    ],
+    "teacher_note": "Nổi bật trong lớp, giải nhanh các bài toán tư duy tổ hợp."
+  },
+  {
+    "student_id": "HS017",
+    "student_name": "Mai Thanh Trúc",
+    "parent_name": "Mai Thị Quyên",
+    "phone": "0900000017",
+    "grade": "lớp 6",
+    "class_id": "T6CB1",
+    "class_name": "Toán 6 Cơ Bản - T6CB1",
+    "attendance": "11/12 buổi",
+    "recent_scores": [
+      {"test": "Kiểm tra tháng 10", "score": 7.75},
+      {"test": "Kiểm tra tháng 11", "score": 8.0}
+    ],
+    "teacher_note": "Học đều, cần mạnh dạn hỏi bài khi chưa hiểu."
+  },
+  {
+    "student_id": "HS018",
+    "student_name": "Huỳnh Gia Huy",
+    "parent_name": "Huỳnh Văn Sơn",
+    "phone": "0900000018",
+    "grade": "lớp 7",
+    "class_id": "T7NC1",
+    "class_name": "Toán 7 Nâng Cao - T7NC1",
+    "attendance": "12/12 buổi",
+    "recent_scores": [
+      {"test": "Kiểm tra tháng 10", "score": 8.0},
+      {"test": "Kiểm tra tháng 11", "score": 8.25}
+    ],
+    "teacher_note": "Nắm chắc kiến thức, hay sáng tạo cách giải mới."
+  },
+  {
+    "student_id": "HS019",
+    "student_name": "Cao Phương Linh",
+    "parent_name": "Cao Thị Tâm",
+    "phone": "0900000019",
+    "grade": "lớp 8",
+    "class_id": "T8CB1",
+    "class_name": "Toán 8 Cơ Bản - T8CB1",
+    "attendance": "10/12 buổi",
+    "recent_scores": [
+      {"test": "Kiểm tra tháng 10", "score": 7.25},
+      {"test": "Kiểm tra tháng 11", "score": 7.75}
+    ],
+    "teacher_note": "Tiến bộ rõ ở phần tứ giác, cần ôn thêm phân thức đại số."
+  },
+  {
+    "student_id": "HS020",
+    "student_name": "Châu Minh Nhật",
+    "parent_name": "Châu Văn Thắng",
+    "phone": "0900000020",
+    "grade": "lớp 10",
+    "class_id": "T10CB1",
+    "class_name": "Toán 10 Cơ Bản - T10CB1",
+    "attendance": "12/12 buổi",
+    "recent_scores": [
+      {"test": "Kiểm tra tháng 10", "score": 7.5},
+      {"test": "Kiểm tra tháng 11", "score": 8.0}
+    ],
+    "teacher_note": "Chăm làm bài tập, cần rèn thêm phần bất phương trình bậc hai."
+  },
+  {
+    "student_id": "HS021",
+    "student_name": "Nguyễn Thảo Nhi",
+    "parent_name": "Nguyễn Văn An",
+    "phone": "0900000001",
+    "grade": "lớp 5",
+    "class_id": "T5TD1",
+    "class_name": "Toán 5 Tư Duy & Ôn Thi Lớp 6 - T5TD1",
+    "attendance": "12/12 buổi",
+    "recent_scores": [
+      {"test": "Đề tư duy số 1", "score": 8.75},
+      {"test": "Đề tư duy số 2", "score": 9.0}
+    ],
+    "teacher_note": "Tự giác, tư duy tốt, hoàn thành bài tập sớm."
+  },
+  {
+    "student_id": "HS022",
+    "student_name": "Đinh Quang Vinh",
+    "parent_name": "Đinh Thị Yến",
+    "phone": "0900000022",
+    "grade": "lớp 11",
+    "class_id": "T11NC1",
+    "class_name": "Toán 11 Nâng Cao - T11NC1",
+    "attendance": "11/12 buổi",
+    "recent_scores": [
+      {"test": "Kiểm tra tháng 10", "score": 9.0},
+      {"test": "Kiểm tra tháng 11", "score": 9.25}
+    ],
+    "teacher_note": "Tư duy sắc bén, dẫn đầu lớp về phần dãy số và giới hạn."
+  }
+]

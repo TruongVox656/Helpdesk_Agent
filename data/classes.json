@@ -1,0 +1,134 @@
+[
+  {
+    "class_id": "T3CB1",
+    "class_name": "Toán 3 Cơ Bản - T3CB1",
+    "grade": "lớp 3",
+    "level": "cơ bản",
+    "schedule": "Thứ 3, Thứ 5 (17:30 - 19:00)",
+    "room": "P101",
+    "teacher": "Cô Nguyễn Minh Anh",
+    "capacity": 15,
+    "enrolled": 12
+  },
+  {
+    "class_id": "T5TD1",
+    "class_name": "Toán 5 Tư Duy & Ôn Thi Lớp 6 - T5TD1",
+    "grade": "lớp 5",
+    "level": "luyện thi",
+    "schedule": "Thứ 2, Thứ 4 (17:30 - 19:00)",
+    "room": "P102",
+    "teacher": "Thầy Trần Quốc Bảo",
+    "capacity": 15,
+    "enrolled": 15
+  },
+  {
+    "class_id": "T6CB1",
+    "class_name": "Toán 6 Cơ Bản - T6CB1",
+    "grade": "lớp 6",
+    "level": "cơ bản",
+    "schedule": "Thứ 3, Thứ 5 (18:00 - 19:30)",
+    "room": "P201",
+    "teacher": "Cô Lê Thu Hà",
+    "capacity": 18,
+    "enrolled": 14
+  },
+  {
+    "class_id": "T6NC1",
+    "class_name": "Toán 6 Nâng Cao - T6NC1",
+    "grade": "lớp 6",
+    "level": "nâng cao",
+    "schedule": "Thứ 7, Chủ nhật (08:30 - 10:00)",
+    "room": "P202",
+    "teacher": "Thầy Phạm Đức Huy",
+    "capacity": 16,
+    "enrolled": 13
+  },
+  {
+    "class_id": "T7CB1",
+    "class_name": "Toán 7 Cơ Bản - T7CB1",
+    "grade": "lớp 7",
+    "level": "cơ bản",
+    "schedule": "Thứ 2, Thứ 4 (18:00 - 19:30)",
+    "room": "P203",
+    "teacher": "Cô Lê Thu Hà",
+    "capacity": 18,
+    "enrolled": 15
+  },
+  {
+    "class_id": "T7NC1",
+    "class_name": "Toán 7 Nâng Cao - T7NC1",
+    "grade": "lớp 7",
+    "level": "nâng cao",
+    "schedule": "Thứ 3, Thứ 6 (18:30 - 20:00)",
+    "room": "P204",
+    "teacher": "Thầy Phạm Đức Huy",
+    "capacity": 16,
+    "enrolled": 16
+  },
+  {
+    "class_id": "T8CB1",
+    "class_name": "Toán 8 Cơ Bản - T8CB1",
+    "grade": "lớp 8",
+    "level": "cơ bản",
+    "schedule": "Thứ 4, Thứ 6 (18:00 - 19:30)",
+    "room": "P301",
+    "teacher": "Cô Hoàng Lan Chi",
+    "capacity": 18,
+    "enrolled": 11
+  },
+  {
+    "class_id": "T8NC1",
+    "class_name": "Toán 8 Nâng Cao - T8NC1",
+    "grade": "lớp 8",
+    "level": "nâng cao",
+    "schedule": "Thứ 7, Chủ nhật (10:15 - 11:45)",
+    "room": "P302",
+    "teacher": "Thầy Đỗ Gia Khánh",
+    "capacity": 16,
+    "enrolled": 14
+  },
+  {
+    "class_id": "T9LT1",
+    "class_name": "Toán 9 Luyện Thi Vào 10 - T9LT1",
+    "grade": "lớp 9",
+    "level": "luyện thi",
+    "schedule": "Thứ 2, Thứ 4, Thứ 6 (19:00 - 20:30)",
+    "room": "P303",
+    "teacher": "Thầy Đỗ Gia Khánh",
+    "capacity": 20,
+    "enrolled": 18
+  },
+  {
+    "class_id": "T10CB1",
+    "class_name": "Toán 10 Cơ Bản - T10CB1",
+    "grade": "lớp 10",
+    "level": "cơ bản",
+    "schedule": "Thứ 3, Thứ 5 (19:00 - 20:30)",
+    "room": "P401",
+    "teacher": "Cô Võ Ngọc Trâm",
+    "capacity": 20,
+    "enrolled": 15
+  },
+  {
+    "class_id": "T11NC1",
+    "class_name": "Toán 11 Nâng Cao - T11NC1",
+    "grade": "lớp 11",
+    "level": "nâng cao",
+    "schedule": "Thứ 7, Chủ nhật (14:00 - 15:30)",
+    "room": "P402",
+    "teacher": "Thầy Bùi Thanh Tùng",
+    "capacity": 18,
+    "enrolled": 12
+  },
+  {
+    "class_id": "T12LT1",
+    "class_name": "Toán 12 Luyện Thi THPTQG - T12LT1",
+    "grade": "lớp 12",
+    "level": "luyện thi",
+    "schedule": "Thứ 2, Thứ 4, Thứ 6 (19:15 - 20:45)",
+    "room": "P403",
+    "teacher": "Thầy Bùi Thanh Tùng",
+    "capacity": 22,
+    "enrolled": 20
+  }
+]
