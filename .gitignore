@@ -4,3 +4,8 @@ docs/*
 .env
 __pycache__/
 *.py[cod]
+data/conversations/
+data/checkpoints/
+data/approved_actions.json
+runs/audit.jsonl
+runs/traces.jsonl
