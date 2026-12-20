@@ -1,0 +1,42 @@
+[
+  {
+    "id": "rag_01",
+    "query": "Học phí lớp Toán 7 nâng cao một tháng là bao nhiêu tiền?",
+    "expected_citations": ["doc1#1"]
+  },
+  {
+    "id": "rag_02",
+    "query": "Hạn đóng học phí hàng tháng là ngày mấy và có phải mua thêm giáo trình không?",
+    "expected_citations": ["doc1#2"]
+  },
+  {
+    "id": "rag_03",
+    "query": "Đóng học phí trọn gói 6 tháng hoặc có 2 anh em học cùng có được giảm giá không?",
+    "expected_citations": ["doc2#1"]
+  },
+  {
+    "id": "rag_04",
+    "query": "Điều kiện để học sinh nhận học bổng thành tích xuất sắc 300.000 VNĐ là gì?",
+    "expected_citations": ["doc2#2"]
+  },
+  {
+    "id": "rag_05",
+    "query": "Muốn xin nghỉ phép cho bé thì phải báo trước mấy tiếng và được học bù tối đa mấy buổi mỗi tháng?",
+    "expected_citations": ["doc3#1"]
+  },
+  {
+    "id": "rag_06",
+    "query": "Điều kiện bảo lưu học phí là nghỉ bao nhiêu buổi và được bảo lưu tối đa mấy tháng?",
+    "expected_citations": ["doc4#2"]
+  },
+  {
+    "id": "rag_07",
+    "query": "Nếu bé nghỉ hẳn sau 2 buổi học đầu tiên thì có được hoàn học phí không, hoàn bao nhiêu phần trăm?",
+    "expected_citations": ["doc5#1"]
+  },
+  {
+    "id": "rag_08",
+    "query": "Học sinh mới vào học có được làm bài kiểm tra xếp lớp đầu vào miễn phí không và giờ mở cửa thế nào?",
+    "expected_citations": ["doc6#2"]
+  }
+]
