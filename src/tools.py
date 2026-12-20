@@ -1,11 +1,17 @@
 import json
 import re
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable, Optional
+
+from src.rag import search_policies
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 STUDENTS_FILE = DATA_DIR / "students.json"
 CLASSES_FILE = DATA_DIR / "classes.json"
+TICKETS_FILE = DATA_DIR / "tickets.json"
+
+ALLOWED_TICKET_CATEGORIES = ("xin_nghi", "hoc_bu", "hen_tu_van", "khieu_nai")
 
 
 def _load_json(path: Path) -> list[dict[str, Any]]:
@@ -158,9 +164,112 @@ def lookup_classes(
     }
 
 
+def _save_json(path: Path, data: list[dict[str, Any]]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+
+
+def create_ticket(
+    category: str,
+    summary: str,
+    contact_phone: str,
+    student_id: Optional[str] = None,
+    student_name: Optional[str] = None,
+    preferred_time: Optional[str] = None,
+) -> dict[str, Any]:
+    """Tạo ticket hỗ trợ mới (xin nghỉ, học bù, hẹn tư vấn, khiếu nại) và lưu vào data/tickets.json.
+
+    Tool Contract:
+    1. Mục đích & Tác dụng phụ: Ghi mới 1 bản ghi ticket vào data/tickets.json (Side-effect level 1: append-only).
+       KHÔNG dùng để hoàn học phí, chuyển lớp hay bảo lưu (các yêu cầu đó cần giáo vụ duyệt).
+    2. Đầu vào: category thuộc {xin_nghi, hoc_bu, hen_tu_van, khiếu_nai -> khieu_nai}, summary >= 10 ký tự,
+       contact_phone gồm 9-11 chữ số; tùy chọn student_id (HSxxx), student_name, preferred_time.
+    3. Đầu ra thành công: {"ok": True, "ticket": {...}}.
+    4. Đầu ra lỗi: {"ok": False, "error": "<mã_lỗi>", "hint": "<hướng dẫn khắc phục>"}.
+    """
+    norm_cat = (category or "").strip().lower()
+    if norm_cat not in ALLOWED_TICKET_CATEGORIES:
+        return {
+            "ok": False,
+            "error": "invalid_category",
+            "hint": f"category phải thuộc một trong các giá trị: {', '.join(ALLOWED_TICKET_CATEGORIES)}.",
+        }
+
+    clean_summary = (summary or "").strip()
+    if len(clean_summary) < 10:
+        return {
+            "ok": False,
+            "error": "invalid_summary",
+            "hint": "summary cần mô tả rõ yêu cầu với độ dài tối thiểu 10 ký tự.",
+        }
+
+    norm_phone = _normalize_phone(contact_phone or "")
+    if not re.fullmatch(r"\d{9,11}", norm_phone):
+        return {
+            "ok": False,
+            "error": "invalid_phone",
+            "hint": "contact_phone phải gồm 9-11 chữ số, ví dụ: 0900000001.",
+        }
+
+    sid = student_id.strip().upper() if student_id else None
+    resolved_name = student_name.strip() if student_name else None
+    if sid:
+        if not re.fullmatch(r"HS\d{3}", sid):
+            return {
+                "ok": False,
+                "error": "invalid_student_id",
+                "hint": "student_id phải có định dạng HS + 3 chữ số, ví dụ: HS001.",
+            }
+        students = _load_json(STUDENTS_FILE)
+        matched = next((s for s in students if s["student_id"].upper() == sid), None)
+        if not matched:
+            return {
+                "ok": False,
+                "error": "student_not_found",
+                "hint": f"Không tìm thấy học sinh có mã {sid} trong hệ thống. Hãy kiểm tra lại mã học sinh trước khi tạo ticket.",
+            }
+        if not resolved_name:
+            resolved_name = matched["student_name"]
+
+    try:
+        tickets = _load_json(TICKETS_FILE) if TICKETS_FILE.exists() else []
+        max_num = 0
+        for tk in tickets:
+            m = re.fullmatch(r"TK(\d+)", str(tk.get("ticket_id", "")).upper())
+            if m:
+                max_num = max(max_num, int(m.group(1)))
+        new_ticket = {
+            "ticket_id": f"TK{max_num + 1:03d}",
+            "category": norm_cat,
+            "student_id": sid,
+            "student_name": resolved_name,
+            "contact_phone": norm_phone,
+            "summary": clean_summary,
+            "preferred_time": preferred_time.strip() if preferred_time else None,
+            "status": "open",
+            "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        }
+        tickets.append(new_ticket)
+        _save_json(TICKETS_FILE, tickets)
+    except OSError as exc:
+        return {
+            "ok": False,
+            "error": "write_error",
+            "hint": f"Không thể ghi ticket vào hệ thống: {exc}. Hãy thử lại sau hoặc báo giáo vụ.",
+        }
+
+    return {
+        "ok": True,
+        "ticket": new_ticket,
+    }
+
+
 TOOLS: dict[str, Callable[..., dict[str, Any]]] = {
     "lookup_student": lookup_student,
     "lookup_classes": lookup_classes,
+    "create_ticket": create_ticket,
+    "search_policies": search_policies,
 }
 
 TOOL_SCHEMAS: list[dict[str, Any]] = [
@@ -227,6 +336,77 @@ TOOL_SCHEMAS: list[dict[str, Any]] = [
                         "description": "Nếu true, chỉ trả về các lớp còn chỗ trống (available_slots > 0).",
                     },
                 },
+                "additionalProperties": False,
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "create_ticket",
+            "description": (
+                "Tạo ticket hỗ trợ mới (xin nghỉ phép, đăng ký học bù, hẹn tư vấn, khiếu nại) "
+                "và lưu vào data/tickets.json. Tác dụng phụ mức 1 (ghi dữ liệu mới). "
+                "KHÔNG dùng để hoàn học phí, chuyển lớp hay bảo lưu (các yêu cầu đó cần giáo vụ duyệt). "
+                "Lỗi trả về dạng {ok: false, error, hint}."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "category": {
+                        "type": "string",
+                        "enum": ["xin_nghi", "hoc_bu", "hen_tu_van", "khieu_nai"],
+                        "description": "Loại yêu cầu hỗ trợ.",
+                    },
+                    "summary": {
+                        "type": "string",
+                        "description": "Nội dung tóm tắt yêu cầu (tối thiểu 10 ký tự).",
+                    },
+                    "contact_phone": {
+                        "type": "string",
+                        "description": "Số điện thoại liên hệ của phụ huynh/học sinh (9-11 chữ số).",
+                    },
+                    "student_id": {
+                        "type": "string",
+                        "description": "Mã học sinh nếu có, định dạng HS + 3 chữ số (ví dụ: HS001).",
+                    },
+                    "student_name": {
+                        "type": "string",
+                        "description": "Họ tên học sinh nếu có.",
+                    },
+                    "preferred_time": {
+                        "type": "string",
+                        "description": "Khung giờ/ngày mong muốn (nếu là xin nghỉ, học bù hoặc hẹn tư vấn).",
+                    },
+                },
+                "required": ["category", "summary", "contact_phone"],
+                "additionalProperties": False,
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "search_policies",
+            "description": (
+                "Tra cứu tài liệu chính sách và FAQ của Trung tâm Toán Tư Duy Alpha (học phí, ưu đãi, "
+                "học bổng, quy định xin nghỉ/học bù, chuyển lớp, bảo lưu, hoàn học phí, nội quy, lịch kiểm tra). "
+                "Chỉ đọc, không tác dụng phụ (mức 0). Không dùng để tra điểm số học sinh hay sĩ số lớp cụ thể. "
+                "Mỗi đoạn trả về có mã trích dẫn [doc#n] — bắt buộc gắn [doc#n] vào câu trả lời."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "query": {
+                        "type": "string",
+                        "description": "Câu hỏi hoặc từ khóa chính sách cần tra cứu.",
+                    },
+                    "top_k": {
+                        "type": "integer",
+                        "description": "Số đoạn chính sách tối đa trả về (1-5, mặc định 3).",
+                    },
+                },
+                "required": ["query"],
                 "additionalProperties": False,
             },
         },
